@@ -51,6 +51,13 @@ let cachedConnectionPromise: Promise<typeof mongoose> | null = null;
 
 export async function connectDB(): Promise<void> {
   if (isMultiCluster && coreConnection && catalogConnection && analyticsConnection) {
+    if (
+      coreConnection.readyState === 1 &&
+      catalogConnection.readyState === 1 &&
+      analyticsConnection.readyState === 1
+    ) {
+      return;
+    }
     logger.info('Connecting to 3 Dedicated MongoDB Atlas Clusters...');
     try {
       await Promise.all([
