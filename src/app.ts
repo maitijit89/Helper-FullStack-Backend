@@ -113,13 +113,13 @@ export function createApp(): Express {
   // Standard Rate Limiter
   app.use(standardRateLimiter);
 
-  // Root endpoint
-  app.get('/', (req: Request, res: Response) => {
+  // Root and Vercel serverless entrypoint aliases
+  app.get(['/', '/api', '/api/index'], (req: Request, res: Response) => {
     res.status(200).json({
       name: env.PROJECT_NAME,
       version: env.VERSION,
-      runtime: `Node.js 22 (${process.version})`,
-      framework: 'Express.js + TypeScript',
+      runtime: `Node.js (${process.version})`,
+      framework: 'Express.js + TypeScript (Serverless Vercel Ready)',
       environment: env.ENVIRONMENT,
       health: `${env.API_V1_STR}/health`,
       ping: `${env.API_V1_STR}/ping`,
@@ -130,7 +130,7 @@ export function createApp(): Express {
   });
 
   // Direct root ping endpoint for load balancers & CDN probes
-  app.get('/ping', (req: Request, res: Response) => {
+  app.get(['/ping', '/api/ping'], (req: Request, res: Response) => {
     res.status(200).json({
       status: 'ok',
       pong: true,
