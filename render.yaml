@@ -1,0 +1,125 @@
+# Render Blueprint Specification for Helping Services Main Backend
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: helper-fullstack-backend
+    runtime: node
+    plan: starter # Change to free if preferred on Render free tier
+    region: singapore # High performance region for South-Asia / Global edge
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/v1/ping
+    autoDeploy: true
+
+    envVars:
+      # Platform & Runtime Environment
+      - key: NODE_ENV
+        value: production
+      - key: ENVIRONMENT
+        value: production
+      - key: PROJECT_NAME
+        value: Helping Services
+      - key: VERSION
+        value: 1.2.1
+      - key: API_V1_STR
+        value: /api/v1
+      - key: HOST
+        value: 0.0.0.0
+      - key: BACKEND_CORS_ORIGINS
+        value: '["*"]'
+
+      # Anti-Sleep Live Ping System (Render 24/7 Keep-Alive Hub)
+      - key: LIVE_PING_ENABLED
+        value: "true"
+      - key: LIVE_PING_INTERVAL_MINUTES
+        value: "10"
+
+      # Interconnected MongoDB Databases (Set in Render Dashboard Secret Store)
+      - key: MONGODB_URL
+        sync: false
+      - key: MONGODB_CORE_URL
+        sync: false
+      - key: MONGODB_CATALOG_URL
+        sync: false
+      - key: MONGODB_ANALYTICS_URL
+        sync: false
+      - key: MONGODB_CORE_DB_NAME
+        value: helping_services_core
+      - key: MONGODB_CATALOG_DB_NAME
+        value: helping_services_catalog
+      - key: MONGODB_ANALYTICS_DB_NAME
+        value: helping_services_analytics
+      - key: MONGODB_MAX_POOL_SIZE
+        value: "50"
+      - key: MONGODB_MIN_POOL_SIZE
+        value: "10"
+
+      # Authentication & Security
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: OTP_EXPIRES_IN_MINUTES
+        value: "10"
+      - key: REGISTRATION_REMINDER_DAYS
+        value: "3"
+
+      # Inter-Service Sub-Backend Secrets & URLs
+      - key: ANALYSIS_ENGINE_SECRET
+        sync: false
+      - key: ADMIN_SUB_BACKEND_SECRET
+        sync: false
+      - key: ADMIN_SUB_BACKEND_URL
+        sync: false
+      - key: TELEMETRY_SUB_BACKEND_URL
+        sync: false
+      - key: PARTNER_SUB_BACKEND_URL
+        sync: false
+
+      # Upstash Redis (Caching & Rate Limiting)
+      - key: REDIS_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
+
+      # Cloudflare R2 / S3 Object Storage
+      - key: CLOUDFLARE_R2_ACCOUNT_ID
+        sync: false
+      - key: CLOUDFLARE_R2_ACCESS_KEY_ID
+        sync: false
+      - key: CLOUDFLARE_R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: CLOUDFLARE_R2_BUCKET_NAME
+        sync: false
+      - key: CLOUDFLARE_R2_PUBLIC_URL
+        sync: false
+      - key: CLOUDFLARE_R2_ENDPOINT
+        sync: false
+      - key: STORAGE_REGION
+        value: auto
+
+      # Push Notification (Firebase Cloud Messaging)
+      - key: FCM_SERVER_KEY
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+
+      # Transactional Email (SMTP / Nodemailer)
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        value: Helping Services <noreply@helpingservices.com>
+      - key: SMTP_SECURE
+        value: "false"
+
+      # Rate Limiting
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "300"

@@ -1,10 +1,56 @@
 import { Router, Request, Response, NextFunction } from 'express';
 import axios from 'axios';
 import { pingService } from '../services/ping.service';
+import { livePingService } from '../services/live-ping.service';
 import { authenticate } from '../middlewares/auth';
 import { livePresencePingSchema } from '../schemas/ping.schema';
 
 const router = Router();
+
+/**
+ * @route   GET /api/v1/ping/telemetry
+ * @desc    Comprehensive live ping telemetry, Render environment status, and latency stats
+ */
+router.get('/telemetry', (_req: Request, res: Response) => {
+  const telemetry = livePingService.getTelemetry();
+  res.status(200).json({
+    status: 'ok',
+    success: true,
+    data: telemetry,
+  });
+});
+
+/**
+ * @route   GET /api/v1/ping/keepalive
+ * @desc    Lightweight anti-sleep keep-alive probe endpoint for Render uptime monitors
+ */
+router.get('/keepalive', (_req: Request, res: Response) => {
+  const stats = livePingService.getLivePingStats();
+  res.status(200).json({
+    status: 'ok',
+    pong: true,
+    keepalive: 'active',
+    workerRunning: stats.lastPingStatus !== 'IDLE',
+    lastPingAt: stats.lastPingAt,
+    lastLatencyMs: stats.lastPingLatencyMs,
+    consecutiveFailures: stats.consecutiveFailures,
+  });
+});
+
+/**
+ * @route   POST /api/v1/ping/trigger
+ * @desc    Manually triggers an immediate self-ping probe and full cluster ecosystem sweep
+ */
+router.post('/trigger', async (_req: Request, res: Response) => {
+  const selfPing = await livePingService.pingSelf();
+  const ecosystem = await livePingService.pingEcosystem();
+  res.status(200).json({
+    status: 'ok',
+    selfPing,
+    ecosystem,
+    timestamp: new Date().toISOString(),
+  });
+});
 
 /**
  * @route   GET /api/v1/ping/ecosystem

@@ -96,6 +96,26 @@ export const env = {
   ADMIN_SUB_BACKEND_SECRET:
     process.env.ADMIN_SUB_BACKEND_SECRET ||
     "helping-services-admin-sub-backend-secret-2026",
+  TELEMETRY_SUB_BACKEND_URL:
+    process.env.TELEMETRY_SUB_BACKEND_URL || "http://localhost:8001",
+  PARTNER_SUB_BACKEND_URL:
+    process.env.PARTNER_SUB_BACKEND_URL || "http://localhost:8002",
+
+  // Render & Keep-Alive Live Ping System
+  IS_RENDER: process.env.RENDER === "true",
+  RENDER_EXTERNAL_URL: process.env.RENDER_EXTERNAL_URL || "",
+  RENDER_SERVICE_ID: process.env.RENDER_SERVICE_ID || "",
+  RENDER_INSTANCE_ID: process.env.RENDER_INSTANCE_ID || "",
+  LIVE_PING_ENABLED: process.env.LIVE_PING_ENABLED !== "false",
+  LIVE_PING_INTERVAL_MINUTES: parseInt(
+    process.env.LIVE_PING_INTERVAL_MINUTES || "10",
+    10,
+  ),
+  LIVE_PING_URL: process.env.LIVE_PING_URL || "",
+  LIVE_PING_EXTERNAL_TARGETS: (process.env.LIVE_PING_EXTERNAL_TARGETS || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean),
 
   // Cache: Upstash Redis
   REDIS_URL: process.env.REDIS_URL || process.env.UPSTASH_REDIS_URL || "",

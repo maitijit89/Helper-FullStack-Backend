@@ -5,6 +5,7 @@ import { logger } from './config/logger';
 import { connectDB, closeDB, ensureIndexes } from './config/database';
 import { redisService } from './services/redis.service';
 import { reminderService } from './services/reminder.service';
+import { livePingService } from './services/live-ping.service';
 
 async function bootstrap() {
   // 1. Connect MongoDB & sync indexes
@@ -14,7 +15,10 @@ async function bootstrap() {
   // 2. Start Registration Reminder Worker (for users who didn't verify OTP within 3 days)
   reminderService.startScheduler();
 
-  // 3. Create HTTP Server
+  // 3. Start Live Ping Anti-Sleep Keep-Alive Engine (for Render 24/7 uptime)
+  livePingService.startLivePingWorker();
+
+  // 4. Create HTTP Server
   const server = http.createServer(app);
 
   // Production HTTP connection tuning for reverse proxies (Cloudflare, Nginx, Load Balancers)
@@ -32,9 +36,10 @@ async function bootstrap() {
     logger.info(`====================================================`);
   });
 
-  // 5. Graceful Shutdown handlers
+  // 6. Graceful Shutdown handlers
   const shutdown = async (signal: string) => {
     logger.info(`Received ${signal}. Gracefully shutting down...`);
+    livePingService.stopLivePingWorker();
     reminderService.stopScheduler();
     server.close(async () => {
       await redisService.disconnect();
