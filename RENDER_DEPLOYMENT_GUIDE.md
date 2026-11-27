@@ -28,14 +28,14 @@ flowchart TD
     B4 --> Atlas4[(MongoDB Atlas: Admin Governance, Operations)]
 ```
 
-### Service Overview & Port Mapping
+### Verified Production Cluster Deployment URLs
 
-| Service Name | Local Port | Render Internal Port | Primary Responsibility | Health Probe Path |
+| Service Name | Local Port | Render Web Service Name | Production Live URL | Primary Role |
 | :--- | :--- | :--- | :--- | :--- |
-| **Main Backend** | `8000` | Dynamic (`10000`) | User App API, Auth, Catalog, Cart, Orders, Push Notifications | `/api/v1/ping` |
-| **Sub-Backend 2** | `8001` | Dynamic (`10000`) | Real-Time Telemetry, Live Fleet Map, Payment Verification | `/live-ping` or `/ping` |
-| **Sub-Backend 3** | `8002` | Dynamic (`10000`) | Partner App, KYC Verification, Google Sheets/Drive, SOS | `/api/v1/health/ping` |
-| **Sub-Backend 4** | `8003` | Dynamic (`10000`) | Admin KPI Dashboard, Manual Reassignment, App Killswitch | `/api/v1/ping` |
+| **Main Backend** | `8000` | `helper-fullstack-backend-selc` | `https://helper-fullstack-backend-selc.onrender.com` | User App API, Catalog, Orders, Push Notifications |
+| **Sub-Backend 2** | `8001` | `backend2-helping-service` | `https://backend2-helping-serivce.onrender.com` | Real-Time Telemetry, Live Fleet Map, Payment Gateway |
+| **Sub-Backend 3** | `8002` | `backend3-helping-services` | `https://backend3-helping-services.onrender.com` | Partner Portal, KYC Verification, Google Sheets/Drive |
+| **Sub-Backend 4** | `8003` | `backend4-helping-services` | `https://backend4-helping-services.onrender.com` | Admin KPI Dashboard, Governance, App Killswitch |
 
 ---
 
