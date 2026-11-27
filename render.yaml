@@ -70,11 +70,11 @@ services:
       - key: ADMIN_SUB_BACKEND_SECRET
         sync: false
       - key: ADMIN_SUB_BACKEND_URL
-        sync: false
+        value: https://backend4-helping-services.onrender.com
       - key: TELEMETRY_SUB_BACKEND_URL
-        sync: false
+        value: https://backend2-helping-serivce.onrender.com
       - key: PARTNER_SUB_BACKEND_URL
-        sync: false
+        value: https://backend3-helping-services.onrender.com
 
       # Upstash Redis (Caching & Rate Limiting)
       - key: REDIS_URL

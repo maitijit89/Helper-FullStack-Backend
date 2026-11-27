@@ -1,5 +1,6 @@
 import { Router, Request, Response, NextFunction } from 'express';
 import axios from 'axios';
+import { env } from '../config/env';
 import { pingService } from '../services/ping.service';
 import { livePingService } from '../services/live-ping.service';
 import { authenticate } from '../middlewares/auth';
@@ -60,9 +61,21 @@ router.post('/trigger', async (_req: Request, res: Response) => {
  */
 router.get('/ecosystem', async (_req: Request, res: Response) => {
   const targets = [
-    { name: 'backend2_telemetry', url: process.env.TELEMETRY_SUB_BACKEND_URL || 'http://localhost:8001', port: 8001 },
-    { name: 'backend3_partner', url: process.env.PARTNER_SUB_BACKEND_URL || 'http://localhost:8002', port: 8002 },
-    { name: 'backend4_admin', url: process.env.ADMIN_SUB_BACKEND_URL || 'http://localhost:8003', port: 8003 },
+    {
+      name: 'backend2_telemetry',
+      url: env.TELEMETRY_SUB_BACKEND_URL || 'https://backend2-helping-serivce.onrender.com',
+      port: 8001,
+    },
+    {
+      name: 'backend3_partner',
+      url: env.PARTNER_SUB_BACKEND_URL || 'https://backend3-helping-services.onrender.com',
+      port: 8002,
+    },
+    {
+      name: 'backend4_admin',
+      url: env.ADMIN_SUB_BACKEND_URL || 'https://backend4-helping-services.onrender.com',
+      port: 8003,
+    },
   ];
 
   const results: Record<string, any> = {
